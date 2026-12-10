@@ -83,10 +83,10 @@ export const shopPages: SeedPage[] = [
       {
         blockType: "shopHero",
         eyebrow: "Sample store · Shopify",
-        headline: "Everyday goods,",
+        headline: "Sound for every room,",
         highlight: "checked out on Shopify.",
         intro:
-          "{name} is a demo: browse the catalogue, fill a cart and pay with a test card. Products, carts and orders live in Shopify; this site is the shop window.",
+          "{name} is a demo: speakers, headphones and hi-fi, plus a little merch. Browse, fill a cart and pay with a test card. Products, carts and orders live in Shopify; this site is the shop window.",
         actions: [
           {
             label: "Shop everything",
@@ -101,17 +101,28 @@ export const shopPages: SeedPage[] = [
       {
         blockType: "shopCollections",
         eyebrow: "Collections",
-        title: "Shop by collection",
-        intro: "The catalogue grouped the way the store owner set it up in Shopify.",
-        limit: 3,
+        title: "Start with a room",
+        intro:
+          "Speakers for the whole home, sound for the screen, and headphones for everywhere else.",
+        collections: [{ handle: "audio" }, { handle: "home-cinema" }, { handle: "headphones" }],
         labels: wordingDefaults(W.COLLECTIONS),
       },
       {
         blockType: "shopProducts",
-        eyebrow: "Popular",
-        title: "Popular right now",
-        intro: "Shopify's best sellers, straight from the Storefront API.",
-        limit: 8,
+        eyebrow: "Featured",
+        title: "Featured",
+        intro: "A few favourites, picked in the CMS and priced live by Shopify.",
+        source: "picked",
+        products: [
+          "living-room-set",
+          "halo-one",
+          "drift-portable-speaker",
+          "contour-headphones",
+          "stage-soundbar",
+          "loop-earbuds",
+          "grain-bookshelf-speakers",
+          "hearth-turntable",
+        ].map((handle) => ({ handle })),
         sortMenu: false,
         labels: wordingDefaults(W.PRODUCTS),
       },
@@ -123,7 +134,7 @@ export const shopPages: SeedPage[] = [
     navLabel: "All products",
     intro: {
       eyebrow: "Catalogue",
-      text: "{count} products across apparel, drinkware, desk and home.",
+      text: "{count} products: speakers, headphones and hi-fi, plus apparel, drinkware, desk and home.",
     },
     layout: [{ blockType: "shopProducts", sortMenu: true, labels: wordingDefaults(W.PRODUCTS) }],
   },
@@ -155,9 +166,13 @@ export const shopPages: SeedPage[] = [
   },
   {
     path: "/search",
-    title: "Search",
-    navLabel: "Search",
-    intro: { eyebrow: "Catalogue", text: "Search every product's name, description and tags." },
+    title: "Shop all",
+    navLabel: "Shop all",
+    meta: { title: "Shop all" },
+    intro: {
+      eyebrow: "Catalogue",
+      text: "Every product in one place. Search by name, or narrow it down by category, features, price and availability.",
+    },
     layout: [{ blockType: "shopSearch", labels: wordingDefaults(W.SEARCH) }],
   },
   {

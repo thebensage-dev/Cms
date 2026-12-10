@@ -7,6 +7,8 @@ import * as migration_20261210_134810_shop_catalogue_labels from "./20261210_134
 import * as migration_20261210_135610_shop_pages from "./20261210_135610_shop_pages";
 import * as migration_20261210_135618_shop_tab_shared_words from "./20261210_135618_shop_tab_shared_words";
 import * as migration_20261210_140130_shop_sold_out from "./20261210_140130_shop_sold_out";
+import * as migration_20261210_205401_shop_audio_store from "./20261210_205401_shop_audio_store";
+import * as migration_20261210_205831_shop_low_stock_badge from "./20261210_205831_shop_low_stock_badge";
 
 export const migrations = [
   {
@@ -53,5 +55,15 @@ export const migrations = [
     up: migration_20261210_140130_shop_sold_out.up,
     down: migration_20261210_140130_shop_sold_out.down,
     name: "20261210_140130_shop_sold_out",
+  },
+  {
+    up: migration_20261210_205401_shop_audio_store.up,
+    down: migration_20261210_205401_shop_audio_store.down,
+    name: "20261210_205401_shop_audio_store",
+  },
+  {
+    up: migration_20261210_205831_shop_low_stock_badge.up,
+    down: migration_20261210_205831_shop_low_stock_badge.down,
+    name: "20261210_205831_shop_low_stock_badge",
   },
 ];

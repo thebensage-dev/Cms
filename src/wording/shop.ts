@@ -24,6 +24,15 @@ export const PRICE: Wording[] = [
   ["soldOut", "Sold out", "The tag on a sold-out product's card."],
 ];
 
+export const BADGES: Wording[] = [
+  ["new", "New"],
+  ["bestseller", "Bestseller"],
+  ["limited", "Limited edition"],
+  ["save", "Save {percent}%"],
+  ["colours", "{count} colours", "Beside the colour swatches on product cards."],
+  ["lowStock", "Only {count} left", "On a product card when 5 or fewer are left."],
+];
+
 export const CART_MESSAGES: Wording[] = [
   ["added", "Added to your cart."],
   ["pickOption", "Pick an option first."],
@@ -46,8 +55,18 @@ export const COLLECTIONS: Wording[] = [
   ["allCollections", "All {count} collections", "Shown when the block shows only some."],
 ];
 
+/** Shared by the products and search blocks. */
+const PAGINATION: Wording[] = [
+  ["showing", "Showing {from}–{to} of {count}"],
+  ["pagination", "Pages", "The page links' name for screen readers."],
+  ["previous", "Previous"],
+  ["next", "Next"],
+  ["pageOf", "Page {page} of {pages}"],
+];
+
 export const PRODUCTS: Wording[] = [
   ["noProducts", "No products yet. Run npm run seed to add the sample catalogue."],
+  ...PAGINATION,
 ];
 
 export const COLLECTION: Wording[] = [
@@ -67,17 +86,42 @@ export const PRODUCT: Wording[] = [
   ["showPhoto", "Show photo {n} of {total}", "The gallery's thumbnails, read out."],
   ["relatedEyebrow", "More to see"],
   ["relatedTitle", "You might also like"],
+  ["specsTitle", "Tech specs"],
+  ["features", "Features", "The feature list's name for screen readers."],
+  ["lowStock", "Only {count} left"],
+  ["inStock", "In stock"],
   ["breadcrumb", "Breadcrumb", "The breadcrumb trail's name for screen readers."],
 ];
 
 export const SEARCH: Wording[] = [
   ["label", "Search products", "The search box's name for screen readers."],
-  ["placeholder", "Mugs, hoodies, notebooks…"],
+  ["placeholder", "Speakers, headphones, mugs…"],
   ["button", "Search"],
   ["resultsOne", "{count} result for “{search}”"],
   ["resultsMany", "{count} results for “{search}”"],
   ["noMatchesTitle", "No matches"],
-  ["noMatchesBody", "Try a shorter word, or browse the collections."],
+  ["noMatchesBody", "Try fewer filters or a shorter word."],
+  ["resultsAll", "{count} products", "Above the results when nothing has been searched for."],
+  ["filters", "Filters"],
+  ["showFilters", "Filter", "The button that opens the filters on small screens."],
+  ["category", "Category"],
+  ["features", "Features"],
+  ["brand", "Brand"],
+  ["price", "Price"],
+  ["availability", "Availability"],
+  ["inStockOnly", "In stock only"],
+  ["priceUnder", "Under {max}"],
+  ["priceBetween", "{min} to {max}"],
+  ["priceOver", "{min} and over"],
+  ["apply", "Apply filters", "Shown only when JavaScript is off."],
+  ["clearAll", "Clear all"],
+  ["removeFilter", "Remove filter: {filter}", "Read out by screen readers."],
+  ["activeFilters", "Active filters", "Read out by screen readers."],
+  ...PAGINATION,
+  ["suggestions", "Suggestions", "The suggestions list's name for screen readers."],
+  ["suggestedProducts", "Products"],
+  ["suggestedCollections", "Collections"],
+  ["seeAll", "See all results for “{search}”"],
 ];
 
 export const CART: Wording[] = [

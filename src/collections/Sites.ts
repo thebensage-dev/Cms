@@ -306,13 +306,14 @@ const shopTab: Tab = {
   label: "Shop",
   name: "shop",
   description:
-    "The banner, cart count, sort menu, prices, cart messages and error page, shared by every page. Each Shop block has its own words; products, collections and prices come from Shopify.",
+    "The banner, cart count, sort menu, prices, card tags, cart messages and error page, shared by every page. Each Shop block has its own words; products, collections and prices come from Shopify.",
   admin: onlyWith("shop"),
   fields: [
     wordingGroup("banner", "Demo banner", SHOP.BANNER),
     wordingGroup("header", "Header", SHOP.HEADER),
     wordingGroup("sort", "Sort menu", SHOP.SORT),
     wordingGroup("price", "Prices", SHOP.PRICE),
+    wordingGroup("badges", "Tags on product cards", SHOP.BADGES),
     wordingGroup("cartMessages", "After adding to or changing the cart", SHOP.CART_MESSAGES),
     wordingGroup("errorPage", "When a page can't load", SHOP.ERROR_PAGE),
   ],

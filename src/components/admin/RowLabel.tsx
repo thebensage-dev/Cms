@@ -12,6 +12,7 @@ const NAME_FIELDS = [
   "address",
   "host",
   "value",
+  "handle",
 ];
 
 /** Names an array row after its first filled-in text field, instead of "Item 01". */

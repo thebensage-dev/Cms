@@ -1,4 +1,5 @@
 import type { Block } from "payload";
+import { catalogueList } from "@/blocks/fields";
 import { text, textarea, wordingGroup } from "@/fields/common";
 import { COLLECTIONS } from "@/wording/shop";
 
@@ -18,6 +19,12 @@ export const ShopCollections: Block = {
       ],
     },
     textarea("intro"),
+    catalogueList("collections", "collections", {
+      labels: { singular: "Collection", plural: "Collections" },
+      admin: {
+        description: "Leave empty for every collection. Picked ones are shown in this order.",
+      },
+    }),
     {
       name: "limit",
       label: "How many",

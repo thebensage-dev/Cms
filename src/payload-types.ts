@@ -625,6 +625,20 @@ export interface Site {
        */
       soldOut: string;
     };
+    badges: {
+      new: string;
+      bestseller: string;
+      limited: string;
+      save: string;
+      /**
+       * Beside the colour swatches on product cards.
+       */
+      colours: string;
+      /**
+       * On a product card when 5 or fewer are left.
+       */
+      lowStock: string;
+    };
     cartMessages: {
       added: string;
       pickOption: string;
@@ -3154,13 +3168,32 @@ export interface ShopProductsBlock {
    */
   title?: string | null;
   intro?: string | null;
+  source?: ("all" | "collection" | "picked") | null;
+  collection?: string | null;
   /**
-   * Leave empty for every product.
+   * Shown in this order.
+   */
+  products?:
+    | {
+        handle: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Leave empty for every product, 12 to a page.
    */
   limit?: number | null;
   sortMenu?: boolean | null;
   labels: {
     noProducts: string;
+    showing: string;
+    /**
+     * The page links' name for screen readers.
+     */
+    pagination: string;
+    previous: string;
+    next: string;
+    pageOf: string;
   };
   id?: string | null;
   blockName?: string | null;
@@ -3177,6 +3210,15 @@ export interface ShopCollectionsBlock {
    */
   title?: string | null;
   intro?: string | null;
+  /**
+   * Leave empty for every collection. Picked ones are shown in this order.
+   */
+  collections?:
+    | {
+        handle: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Leave empty for every collection.
    */
@@ -3237,6 +3279,13 @@ export interface ShopProductBlock {
     showPhoto: string;
     relatedEyebrow: string;
     relatedTitle: string;
+    specsTitle: string;
+    /**
+     * The feature list's name for screen readers.
+     */
+    features: string;
+    lowStock: string;
+    inStock: string;
     /**
      * The breadcrumb trail's name for screen readers.
      */
@@ -3262,6 +3311,52 @@ export interface ShopSearchBlock {
     resultsMany: string;
     noMatchesTitle: string;
     noMatchesBody: string;
+    /**
+     * Above the results when nothing has been searched for.
+     */
+    resultsAll: string;
+    filters: string;
+    /**
+     * The button that opens the filters on small screens.
+     */
+    showFilters: string;
+    category: string;
+    features: string;
+    brand: string;
+    price: string;
+    availability: string;
+    inStockOnly: string;
+    priceUnder: string;
+    priceBetween: string;
+    priceOver: string;
+    /**
+     * Shown only when JavaScript is off.
+     */
+    apply: string;
+    clearAll: string;
+    /**
+     * Read out by screen readers.
+     */
+    removeFilter: string;
+    /**
+     * Read out by screen readers.
+     */
+    activeFilters: string;
+    showing: string;
+    /**
+     * The page links' name for screen readers.
+     */
+    pagination: string;
+    previous: string;
+    next: string;
+    pageOf: string;
+    /**
+     * The suggestions list's name for screen readers.
+     */
+    suggestions: string;
+    suggestedProducts: string;
+    suggestedCollections: string;
+    seeAll: string;
   };
   id?: string | null;
   blockName?: string | null;
@@ -3673,6 +3768,16 @@ export interface SitesSelect<T extends boolean = true> {
               from?: T;
               was?: T;
               soldOut?: T;
+            };
+        badges?:
+          | T
+          | {
+              new?: T;
+              bestseller?: T;
+              limited?: T;
+              save?: T;
+              colours?: T;
+              lowStock?: T;
             };
         cartMessages?:
           | T
@@ -4740,12 +4845,25 @@ export interface ShopProductsBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   title?: T;
   intro?: T;
+  source?: T;
+  collection?: T;
+  products?:
+    | T
+    | {
+        handle?: T;
+        id?: T;
+      };
   limit?: T;
   sortMenu?: T;
   labels?:
     | T
     | {
         noProducts?: T;
+        showing?: T;
+        pagination?: T;
+        previous?: T;
+        next?: T;
+        pageOf?: T;
       };
   id?: T;
   blockName?: T;
@@ -4758,6 +4876,12 @@ export interface ShopCollectionsBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   title?: T;
   intro?: T;
+  collections?:
+    | T
+    | {
+        handle?: T;
+        id?: T;
+      };
   limit?: T;
   labels?:
     | T
@@ -4801,6 +4925,10 @@ export interface ShopProductBlockSelect<T extends boolean = true> {
         showPhoto?: T;
         relatedEyebrow?: T;
         relatedTitle?: T;
+        specsTitle?: T;
+        features?: T;
+        lowStock?: T;
+        inStock?: T;
         breadcrumb?: T;
       };
   id?: T;
@@ -4821,6 +4949,31 @@ export interface ShopSearchBlockSelect<T extends boolean = true> {
         resultsMany?: T;
         noMatchesTitle?: T;
         noMatchesBody?: T;
+        resultsAll?: T;
+        filters?: T;
+        showFilters?: T;
+        category?: T;
+        features?: T;
+        brand?: T;
+        price?: T;
+        availability?: T;
+        inStockOnly?: T;
+        priceUnder?: T;
+        priceBetween?: T;
+        priceOver?: T;
+        apply?: T;
+        clearAll?: T;
+        removeFilter?: T;
+        activeFilters?: T;
+        showing?: T;
+        pagination?: T;
+        previous?: T;
+        next?: T;
+        pageOf?: T;
+        suggestions?: T;
+        suggestedProducts?: T;
+        suggestedCollections?: T;
+        seeAll?: T;
       };
   id?: T;
   blockName?: T;

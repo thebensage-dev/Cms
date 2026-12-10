@@ -6,6 +6,7 @@ import { richText } from "@/seed/lexical";
 import { portfolioPages, portfolioSettings, projects } from "@/seed/portfolio";
 import { seedMedia } from "@/seed/media";
 import { resolveRefs } from "@/seed/refs";
+import { shopPages, shopSettings } from "@/seed/shop";
 import { userDirectoryPages, userDirectorySettings } from "@/seed/userDirectory";
 
 /** Every value under `key` anywhere in `value`. */
@@ -23,6 +24,7 @@ function collect(value: unknown, key: string, out: unknown[] = []): unknown[] {
 const sites = [
   { site: "portfolio" as const, pages: portfolioPages, settings: portfolioSettings },
   { site: "user-directory" as const, pages: userDirectoryPages, settings: userDirectorySettings },
+  { site: "shop" as const, pages: shopPages, settings: shopSettings },
 ];
 
 describe("the seed content", () => {
@@ -30,7 +32,7 @@ describe("the seed content", () => {
     for (const page of pages) {
       for (const block of page.layout) {
         expect(
-          blocksFor(site === "user-directory" ? [site] : []),
+          blocksFor(site === "portfolio" ? [] : [site]),
           `${page.path}: ${block.blockType}`,
         ).toContain(block.blockType);
       }

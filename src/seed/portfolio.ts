@@ -60,6 +60,7 @@ export const portfolioSettings = {
           { label: "API", link: to.project("API") },
           { label: "Shared UI", link: to.project("Shared UI") },
           { label: "CMS", link: to.project("CMS") },
+          { label: "Shop", link: to.project("Shop") },
         ],
       },
       {
@@ -138,6 +139,17 @@ export const projects: SeedProject[] = [
     source: `${GITHUB_ORG}/Cms`,
     page: page("/platform/cms"),
   },
+  {
+    title: "Shop",
+    description:
+      "A headless Shopify storefront whose pages and words come from the CMS. Server Components read the catalogue through the Storefront API, Server Actions keep a Shopify cart, and checkout is Shopify's own, branded to match and in test mode.",
+    tags: ["Next.js 16", "Shopify Storefront API", "Server Actions", "Tailwind v4"],
+    address: "SHOP_URL",
+    fallbackUrl: "http://shopify.localhost:8080",
+    cta: "Open the shop",
+    source: `${GITHUB_ORG}/Shop`,
+    page: page("/shop"),
+  },
 ];
 
 const button = (
@@ -198,7 +210,7 @@ const tool = (name: string, url: string, logo?: string, icon?: string) => ({
 });
 
 // When each legal text last changed (shown at its top).
-const PRIVACY_UPDATED = "2026-11-27T12:00:00.000Z";
+const PRIVACY_UPDATED = "2026-12-10T12:00:00.000Z";
 const TERMS_UPDATED = "2026-11-25T12:00:00.000Z";
 
 /** The live projects and what's coming next (the homepage's "Selected work", and /projects). */
@@ -474,6 +486,7 @@ export const portfolioPages: SeedPage[] = [
             detail: "The shared components",
             address: "STORYBOOK_URL",
           },
+          { host: "shopify.", name: "Shop", detail: "Headless Shopify", address: "SHOP_URL" },
           { host: "id.", name: "authentik", detail: "Sign-in for every app", address: "none" },
           {
             host: "grafana.",
@@ -670,7 +683,7 @@ export const portfolioPages: SeedPage[] = [
     icon: "FolderKanban",
     summary: "Every live project, what each is built with, and its source code.",
     meta: {
-      description: `Live projects by ${NAME}: a user directory, the API behind it, a shared design system and a self-hosted CMS, all open source.`,
+      description: `Live projects by ${NAME}: a user directory, the API behind it, a shared design system, a self-hosted CMS and a Shopify storefront, all open source.`,
     },
     intro: {
       eyebrow: "Projects",
@@ -740,7 +753,7 @@ export const portfolioPages: SeedPage[] = [
           {
             heading: "Content-ready",
             body: richText([
-              "The pieces the CMS's blocks are drawn with, from rich text to images, and one icon list that the CMS's picker and both sites share.",
+              "The pieces the CMS's blocks are drawn with, from rich text to images. A second package, the CMS client, turns each block into these components, so every site shows a block the same way. One icon list feeds the CMS's picker and every site.",
             ]),
           },
         ],
@@ -765,6 +778,33 @@ export const portfolioPages: SeedPage[] = [
         ],
       },
       {
+        blockType: "columns",
+        anchor: "workflow",
+        title: "How a change gets made",
+        intro:
+          "Every change takes the same road: tried on my laptop first, in the local stack that runs every site, the CMS and sign-in in Docker, then out through an approved deploy.",
+        columns: [
+          {
+            heading: "Words and pages",
+            body: richText([
+              "Edited in the CMS, never in code. I try a change in the local CMS, make it in the live one, check it in Live Preview and publish. No deploy needed.",
+            ]),
+          },
+          {
+            heading: "Components and blocks",
+            body: richText([
+              "A component goes into this library with its stories and tests; a new block gets its fields in the CMS and its component in the CMS client. A version bump releases each, and the sites take the update.",
+            ]),
+          },
+          {
+            heading: "A new site",
+            body: richText([
+              "A site record in the CMS (an id and a subdomain) and a small Next.js front end that reads it with the shared packages, deployed as its own app. It starts with every block, sign-in and the palette.",
+            ]),
+          },
+        ],
+      },
+      {
         blockType: "content",
         anchor: "releases",
         eyebrow: "Releases",
@@ -772,6 +812,121 @@ export const portfolioPages: SeedPage[] = [
         body: richText([
           "A release is a version bump. CI checks it, publishes it to GitHub Packages and redeploys Storybook; Dependabot then offers the update to each site.",
         ]),
+      },
+    ],
+  },
+
+  // --- Shop ----------------------------------------------------------------------------------
+  {
+    path: "/shop",
+    title: "A shop on my own front end",
+    navLabel: "Shop",
+    icon: "Split",
+    summary:
+      "A headless Shopify storefront: my own Next.js site, with pages from the CMS, for the catalogue and the cart, and Shopify's checkout behind it, branded to match.",
+    meta: {
+      title: "Shop",
+      description:
+        "A headless Shopify storefront: Next.js pages from the CMS, products from the Storefront API, a Shopify cart kept by Server Actions, and Shopify's checkout, branded to match.",
+    },
+    intro: {
+      eyebrow: "Headless Shopify",
+      text: "A storefront on the platform with Shopify behind it. My Next.js front end draws every page, from the CMS and the shared components; Shopify keeps the catalogue, the cart, the checkout and the orders. It's a development store in test mode, so nothing is ever charged.",
+      actions: [
+        button("Open the shop", to.project("Shop", "app"), { icon: "ArrowUpRight" }),
+        button("The Shop on GitHub", to.project("Shop", "source"), {
+          style: "secondary",
+          icon: "Code",
+          iconPosition: "start",
+        }),
+      ],
+    },
+    layout: [
+      {
+        blockType: "imageText",
+        anchor: "split",
+        image: media("shop-home"),
+        imageSide: "right",
+        eyebrow: "Who does what",
+        heading: "My front end, Shopify's commerce",
+        body: richText([
+          "Everything a visitor sees is mine: a Next.js site on its own subdomain, with the same shared components, layout and palette as every other site here. Server Components read products and collections through the Storefront API, and the token never leaves the server.",
+          "Shopify keeps the catalogue, carts, checkout, orders and payments. That split is deliberate: payments, tax and order emails are the riskiest parts to build, and they're what Shopify does best.",
+        ]),
+      },
+      {
+        blockType: "flows",
+        anchor: "visit",
+        title: "A visit, from browsing to a test order",
+        rows: [
+          {
+            label: "On my site",
+            steps: [
+              { icon: "Search", title: "Browse", detail: "Rendered on the server" },
+              { icon: "Inbox", title: "Add to cart", detail: "A Server Action calls Shopify" },
+              { icon: "LockKeyhole", title: "Cart id", detail: "In an httpOnly cookie" },
+            ],
+          },
+          {
+            label: "On Shopify",
+            steps: [
+              { icon: "ShieldCheck", title: "Checkout", detail: "Shopify's page, in my brand" },
+              { icon: "UserCheck", title: "Guest only", detail: "No sign-in to set up" },
+              { icon: "ListChecks", title: "Test order", detail: "Paid with test card 1" },
+            ],
+          },
+        ],
+      },
+      {
+        blockType: "imageText",
+        anchor: "products",
+        image: media("shop-product"),
+        imageSide: "left",
+        eyebrow: "Products and variants",
+        heading: "Every colour, with its own photo",
+        body: richText([
+          "The sample catalogue has 16 products and 41 variants. Each colour has its own photo: picking a colour shows its photo, and picking a photo selects its colour, so the price and stock always match what's on screen.",
+          "The Storefront API's types are generated from Shopify's schema by Shopify's codegen (`@shopify/api-codegen-preset`). CI fails when they're out of date, so a query asking for a field that doesn't exist won't build.",
+        ]),
+      },
+      {
+        blockType: "imageText",
+        anchor: "cms",
+        image: media("shop-collection"),
+        imageSide: "right",
+        eyebrow: "Content in the CMS",
+        heading: "Pages and words from the CMS",
+        body: richText([
+          "The shop's pages live in the same CMS as this site, like the User Directory's, each one built from blocks. The Shop blocks draw products, collections, search and the cart from Shopify, and any other block, from text to cards, can go between them.",
+          "Every word on the shop, from the demo banner to the cart's messages, is edited there too, so a new page or a reworded button needs no deploy.",
+        ]),
+        actions: [button("How the CMS works", to.page("/platform/cms"), { style: "secondary" })],
+      },
+      {
+        blockType: "columns",
+        anchor: "as-code",
+        title: "Set up from the repo",
+        intro: "Nothing about the store is clicked together in Shopify's admin.",
+        columns: [
+          {
+            heading: "Catalogue and app",
+            body: richText([
+              "The products, collections and photos are kept in the repo and loaded by an Admin API script (`npm run seed`). The app that issues the Storefront token is defined there too, and deployed with Shopify CLI.",
+            ]),
+          },
+          {
+            heading: "Checkout and theme",
+            body: richText([
+              "One script brands Shopify's checkout with this site's palette, logo and IBM Plex Sans (`npm run brand`). A tiny Liquid bridge theme sends anyone who lands on the store's own pages back to the site.",
+            ]),
+          },
+          {
+            heading: "Shipped and watched",
+            body: richText([
+              "A Docker image checked in CI and deployed by Coolify once I approve it, like every site here. Grafana checks the shop's `/health`, which asks Shopify too, so an outage on either side raises an alert.",
+            ]),
+          },
+        ],
       },
     ],
   },
@@ -819,7 +974,7 @@ export const portfolioPages: SeedPage[] = [
         heading: "Each site, and every page on it",
         body: richText([
           "The dashboard lists both sites and their pages. A site switcher at the top of the menu picks the site I'm working on, so the page list and any new page belong to it.",
-          "Each site's own record holds what every page shares: the header links, the footer, the sign-in labels and the cookie notice.",
+          "Each site is a record: an id its front end reads it by, a subdomain, and what every page shares (the header links, the footer, the sign-in labels and the cookie notice). Adding a site means adding a record and a small front end that reads it.",
         ]),
       },
       {
@@ -839,24 +994,24 @@ export const portfolioPages: SeedPage[] = [
         anchor: "blocks",
         title: "Built from blocks",
         intro:
-          "A page is a list of blocks, top to bottom. Each block is a component the site already knows how to draw, so a new page needs no code.",
+          "A page is a list of blocks, top to bottom. One shared package draws every block, so any site can use any of them and a new page needs no code.",
         columns: [
           {
-            heading: "General blocks",
+            heading: "Shared by every site",
             body: richText([
-              "Text, images, image and text, columns and buttons, for putting a new page together.",
+              "Page tops, text and images, cards and timelines, the homepage hero, the project cards, the platform map, the stack and the API reference, drawn the same way wherever they're used.",
             ]),
           },
           {
-            heading: "Site sections",
+            heading: "Apps as blocks",
             body: richText([
-              "The homepage hero, the project cards, the platform map, the stack, the flows and the API reference: the sections that make up this site.",
+              "The User Directory's search and profiles are blocks too. They read and change users through the API, so only a site with that app offers them.",
             ]),
           },
           {
             heading: "New components",
             body: richText([
-              "A new kind of section is one block in the CMS and one component in the site. Once it's released, it's in the block picker with the rest.",
+              "A new kind of section is one block in the CMS and one component in the shared package. Once it's released, every site has it in the block picker.",
             ]),
           },
         ],
@@ -1421,7 +1576,7 @@ export const portfolioPages: SeedPage[] = [
     intro: {
       eyebrow: "Last updated",
       updated: PRIVACY_UPDATED,
-      text: `This notice applies to all sites operated by ${NAME}: this site, the User Directory, TheBensage API, the component library (Storybook), the sign-in service and the monitoring dashboards. They are a personal portfolio operated by an individual in the UK, who is the controller of the personal data described below. Contact: ${EMAIL}.`,
+      text: `This notice applies to all sites operated by ${NAME}: this site, the User Directory, TheBensage API, the component library (Storybook), the shop (shopify.thebensage.com), the sign-in service and the monitoring dashboards. They are a personal portfolio operated by an individual in the UK, who is the controller of the personal data described below. Contact: ${EMAIL}.`,
     },
     layout: [
       {
@@ -1434,6 +1589,7 @@ export const portfolioPages: SeedPage[] = [
             "**Accounts:** if you request access or accept an invite, the sign-in service (authentik) stores your name, email address, username, the reason given for your request, your password (as a secure hash), any passkey or two-factor method, and a log of sign-ins with IP address and browser, kept for up to 12 months. This is necessary to provide the access you requested. Your email address is used only to confirm and decide on your request. Accounts are deleted when a request is refused, when access ends, or on request.",
             "**CMS:** for the people who edit these sites, their name, email address and role, copied from the sign-in service when they sign in, and which changes they made. Removed with their account.",
             "**User Directory and TheBensage API:** anything you enter. It is a demo: enter fictitious details only. Entries may be edited, removed or reset at any time. Each change is recorded with its time and the name of the signed-in account that made it.",
+            "**Shop:** carts, and anything entered at checkout (name, email, delivery address, payment details), are handled by Shopify, which runs the checkout at checkout.thebensage.com. The shop is a demo in test mode: use fictitious details and test card 1. No payment is taken. Test orders are kept in Shopify until deleted.",
             "**Email:** your address and message, kept only as long as needed to respond.",
           ],
           "Personal data is not sold, used for marketing or used for automated decision-making.",
@@ -1444,11 +1600,12 @@ export const portfolioPages: SeedPage[] = [
         heading: "Cookies",
         anchor: "cookies",
         body: richText([
-          "The sites use only cookies that are strictly necessary or that store a setting you chose. No analytics, advertising or third-party tracking cookies are used, so no consent is required.",
+          "The sites themselves use only strictly necessary or preference cookies, so they ask for no consent. The shop's checkout is run by Shopify, which sets its own cookies: essential ones for the cart, the checkout and the demo store's password, and analytics cookies only if you accept them in Shopify's cookie banner.",
           [
             "**Sign-in:** session cookies set by the User Directory (`ud_session`, `ud_login`, and `ud_sso_checked`, which remembers for a few minutes that you aren't signed in), this site (`pf_session`, `pf_login` and `pf_sso_checked`, the same jobs for the main site's sign-in, plus `pf_returning`, kept for one year after you sign in so the site only checks for an existing sign-in in browsers that have used it), the CMS (`cms_session` and `cms_login`, for its editors), the sign-in service and the monitoring dashboards while you are signed in. Editors previewing unpublished changes also get `__prerender_bypass` on the sites until they leave the preview.",
-            "**Preferences:** your light or dark theme (`theme`), the three brand colours you picked on the main site (`colours`, one value such as `teal.sky.mint`) and the User Directory's card or table view (`view`), kept for one year. The theme and colours are shared between the main site and its subdomains (the User Directory and the component library), so your choice applies on each site.",
+            "**Preferences:** your light or dark theme (`theme`), the three brand colours you picked on the main site (`colours`, one value such as `teal.sky.mint`) and the User Directory's card or table view (`view`), kept for one year. The theme and colours are shared between the main site and its subdomains (the User Directory, the component library and the shop), so your choice applies on each site.",
             "**Cookie notice:** records that you dismissed the cookie notice (`cookie-notice`), kept for one year.",
+            "**Shop:** `shop_cart` keeps your cart's id, kept for 14 days.",
           ],
           "You can delete or block cookies in your browser settings. Blocking sign-in cookies prevents signing in.",
         ]),
@@ -1462,6 +1619,7 @@ export const portfolioPages: SeedPage[] = [
             "**Cloudflare:** provides DNS for the domain and forwards email sent to its addresses.",
             "**SMTP2GO:** sends the sites' emails, such as sign-in access requests and approvals.",
             "**Google (Gmail):** stores email correspondence.",
+            "**Shopify:** runs the shop's catalogue, carts and checkout, and stores test orders ([Shopify's privacy policy](https://www.shopify.com/legal/privacy)).",
           ],
           "Where a provider processes data outside the UK, the transfer is protected by safeguards recognised under UK data protection law.",
         ]),

@@ -39,6 +39,7 @@ export const PlatformMap: Block = {
                 { value: "USER_DIRECTORY_URL", label: "The User Directory" },
                 { value: "API_URL", label: "The API" },
                 { value: "STORYBOOK_URL", label: "Storybook" },
+                { value: "SHOP_URL", label: "The Shop" },
                 { value: "page", label: "A page on this site" },
               ],
               admin: { width: "50%" },

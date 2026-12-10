@@ -23,6 +23,13 @@ import { PageTeaser } from "@/blocks/PageTeaser";
 import { PlatformMap } from "@/blocks/PlatformMap";
 import { PlatformTeaser } from "@/blocks/PlatformTeaser";
 import { ProjectsGrid } from "@/blocks/ProjectsGrid";
+import { ShopCart } from "@/blocks/ShopCart";
+import { ShopCollection } from "@/blocks/ShopCollection";
+import { ShopCollections } from "@/blocks/ShopCollections";
+import { ShopHero } from "@/blocks/ShopHero";
+import { ShopProduct } from "@/blocks/ShopProduct";
+import { ShopProducts } from "@/blocks/ShopProducts";
+import { ShopSearch } from "@/blocks/ShopSearch";
 import { Stack } from "@/blocks/Stack";
 import { TextSection } from "@/blocks/TextSection";
 import { ThemeDemo } from "@/blocks/ThemeDemo";
@@ -32,7 +39,7 @@ import { UserProfile } from "@/blocks/UserProfile";
 
 /** The groups of the "Add block" drawer, in order. */
 type DrawerGroup =
-  "Page tops" | "Text and images" | "Sections" | "Showcase sections" | "User Directory";
+  "Page tops" | "Text and images" | "Sections" | "Showcase sections" | "User Directory" | "Shop";
 
 /** A label group (screen-reader words, button wording…), which goes in the block's Labels tab. */
 const isLabels = (field: Field) =>
@@ -118,4 +125,16 @@ export const userDirectoryBlocks = [
   forEditors(DirectoryHero, "Page tops"),
   forEditors(UserDirectory, "User Directory"),
   forEditors(UserProfile, "User Directory"),
+];
+
+/** The Shop app's blocks: products, collections and the cart come from Shopify at request time,
+ *  so only a site with that app (the Shop block set) can use them. */
+export const shopBlocks = [
+  forEditors(ShopHero, "Page tops"),
+  forEditors(ShopProducts, "Shop"),
+  forEditors(ShopCollections, "Shop"),
+  forEditors(ShopCollection, "Shop"),
+  forEditors(ShopProduct, "Shop"),
+  forEditors(ShopSearch, "Shop"),
+  forEditors(ShopCart, "Shop"),
 ];

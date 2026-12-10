@@ -3,13 +3,15 @@ import { portfolioPages, portfolioSettings, projects } from "@/seed/portfolio";
 import { resolveRefs } from "@/seed/refs";
 import { seedMedia, seedMediaPath } from "@/seed/media";
 import type { SeedPage } from "@/seed/types";
+import { shopPages, shopSettings } from "@/seed/shop";
 import { userDirectoryPages, userDirectorySettings } from "@/seed/userDirectory";
 
-type Site = "portfolio" | "user-directory";
+type Site = "portfolio" | "user-directory" | "shop";
 
 const SUBDOMAIN: Record<Site, string | undefined> = {
   portfolio: undefined,
   "user-directory": "users",
+  shop: "shopify",
 };
 
 const WIDTH = { home: "full", standard: "wide", legal: "narrow" } as const;
@@ -49,7 +51,7 @@ function withoutLinks(settings: Record<string, unknown>) {
 }
 
 /**
- * Adds the sites' content to an empty CMS: both sites with their settings, their pages, and the
+ * Adds the sites' content to an empty CMS: every site with their settings, their pages, and the
  * projects, all published. Runs on start with SEED_CONTENT=true and does nothing once any page
  * exists, so it's safe to leave on.
  */
@@ -61,10 +63,12 @@ export async function seedIfEmpty(payload: Payload): Promise<void> {
   const sites: [Site, SeedPage[]][] = [
     ["portfolio", portfolioPages],
     ["user-directory", userDirectoryPages],
+    ["shop", shopPages],
   ];
   const settings: Record<Site, Record<string, unknown>> = {
     portfolio: portfolioSettings,
     "user-directory": userDirectorySettings,
+    shop: shopSettings,
   };
   const ids = {
     pages: new Map<string, number | string>(),
@@ -91,11 +95,12 @@ export async function seedIfEmpty(payload: Payload): Promise<void> {
     const doc = await payload.create({
       collection: "sites",
       ...local,
-      // Each site uses its own block set; the User Directory lives on users.<domain>.
+      // Each app site uses its own block set; the User Directory lives on users.<domain>, the Shop
+      // on shopify.<domain>.
       data: {
         ...withoutLinks(settings[site]),
         slug: site,
-        blockSets: site === "user-directory" ? [site] : [],
+        blockSets: site === "portfolio" ? [] : [site],
         subdomain: SUBDOMAIN[site],
       } as never,
     });
@@ -178,6 +183,6 @@ export async function seedIfEmpty(payload: Payload): Promise<void> {
   }
 
   payload.logger.info(
-    `Seeded ${ids.pages.size} pages, ${ids.projects.size} projects and both sites.`,
+    `Seeded ${ids.pages.size} pages, ${ids.projects.size} projects and every site.`,
   );
 }

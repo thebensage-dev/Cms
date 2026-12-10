@@ -31,6 +31,7 @@ export const Projects: CollectionConfig = {
             { value: "API_URL", label: "The API (API_URL)" },
             { value: "STORYBOOK_URL", label: "Storybook (STORYBOOK_URL)" },
             { value: "CMS_PUBLIC_URL", label: "The CMS (CMS_PUBLIC_URL, else CMS_URL)" },
+            { value: "SHOP_URL", label: "The Shop (SHOP_URL)" },
           ],
           admin: {
             width: "50%",

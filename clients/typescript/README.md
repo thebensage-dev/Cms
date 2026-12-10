@@ -18,7 +18,7 @@ import snapshot from "./cms-snapshot.json";
 
 const cms = createCmsClient({
   baseUrl: process.env.CMS_URL!, // where this server reaches the CMS
-  site: "portfolio", // or "user-directory"
+  site: "portfolio", // or "user-directory", "shop"
   snapshot, // used while the CMS has never been reached
 });
 

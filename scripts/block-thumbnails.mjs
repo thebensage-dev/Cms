@@ -193,6 +193,72 @@ const LAYOUTS = {
     [0, 1, 2, 3]
       .map((i) => line(60 + (i % 2) * 190, 210 + Math.floor(i / 2) * 40, 150, SOFT))
       .join(""),
+  shopHero: () =>
+    circle(380, 70, 60, "#c9d8f6") +
+    circle(100, 260, 50, "#f3dcc5") +
+    line(190, 60, 100, ACCENT) +
+    r(110, 90, 260, 28, INK) +
+    r(150, 126, 180, 28, ACCENT) +
+    lines(130, 176, 220, 2) +
+    button(150, 230) +
+    button(250, 230, 90, SOFT),
+  shopProducts: () =>
+    heading(40, 24) +
+    [0, 1, 2, 3]
+      .map(
+        (i) =>
+          picture(40 + i * 102, 86, 90, 110) +
+          line(40 + i * 102, 208, 70) +
+          line(40 + i * 102, 228, 40, ACCENT),
+      )
+      .join("") +
+    [0, 1, 2, 3].map((i) => picture(40 + i * 102, 256, 90, 50)).join(""),
+  shopCollections: () =>
+    heading(40, 30) +
+    [0, 1, 2]
+      .map((i) => picture(40 + i * 136, 100, 124, 150) + line(54 + i * 136, 266, 80))
+      .join(""),
+  shopCollection: () =>
+    line(40, 24, 120, SOFT) +
+    line(40, 50, 140, ACCENT) +
+    r(40, 72, 220, 26, INK) +
+    lines(40, 112, 320, 1) +
+    [0, 1, 2, 3].map((i) => r(40 + i * 90, 140, 80, 22, SOFT, 11)).join("") +
+    [0, 1, 2, 3].map((i) => picture(40 + i * 102, 180, 90, 120)).join(""),
+  shopProduct: () =>
+    line(40, 20, 120, SOFT) +
+    picture(40, 46, 190, 200) +
+    [0, 1, 2].map((i) => picture(40 + i * 66, 256, 58, 50)).join("") +
+    line(250, 56, 80, ACCENT) +
+    r(250, 78, 190, 24, INK) +
+    line(250, 116, 70) +
+    [0, 1, 2].map((i) => r(250 + i * 50, 146, 42, 26, SOFT, 13)).join("") +
+    r(250, 190, 50, 28, SOFT, 6) +
+    button(310, 190, 130) +
+    lines(250, 240, 190, 3, 16),
+  shopSearch: () =>
+    r(40, 40, 300, 32, SOFT, 16) +
+    button(352, 42, 88) +
+    line(40, 96, 160, SOFT) +
+    [0, 1, 2, 3]
+      .map((i) => picture(40 + i * 102, 126, 90, 120) + line(40 + i * 102, 258, 70))
+      .join(""),
+  shopCart: () =>
+    line(40, 24, 80, SOFT) +
+    r(40, 46, 160, 24, INK) +
+    [0, 1, 2]
+      .map(
+        (i) =>
+          picture(40, 92 + i * 70, 56, 56) +
+          line(110, 100 + i * 70, 120) +
+          line(110, 120 + i * 70, 70, SOFT) +
+          line(240, 100 + i * 70, 40),
+      )
+      .join("") +
+    card(300, 92, 140, 190) +
+    line(316, 110, 70) +
+    lines(316, 140, 108, 3, 18) +
+    button(316, 226, 108),
 };
 
 const ALIASES = { pageHeader: "header", legalHeader: "legal" };

@@ -4,15 +4,19 @@ import { wordingGroup } from "@/fields/common";
 import { iconField } from "@/fields/icon";
 import { linkGroup } from "@/fields/link";
 import { COOKIES, FOOTER, HEADER_EXTRA } from "@/wording/interface";
+import * as SHOP from "@/wording/shop";
 import { ACCESS, DELETE, ERROR_PAGE, FORM, REFUSALS, REQUEST_SENT } from "@/wording/userDirectory";
 
 /**
  * Every site is the same kind of record and can use every shared block. A block set adds blocks
  * that need an app of their own in the site's front end: the User Directory's directory and
- * profiles (they read and change users through the API). A new site is a record here, with a
- * front end that reads it by its id.
+ * profiles (they read and change users through the API), and the Shop's products, collections and
+ * cart (from Shopify). A new site is a record here, with a front end that reads it by its id.
  */
-export const BLOCK_SETS = [{ value: "user-directory", label: "User Directory app" }] as const;
+export const BLOCK_SETS = [
+  { value: "user-directory", label: "User Directory app" },
+  { value: "shop", label: "Shop app" },
+] as const;
 export type BlockSet = (typeof BLOCK_SETS)[number]["value"];
 
 /**
@@ -297,6 +301,23 @@ const directoryTab: Tab = {
   ],
 };
 
+/** The Shop's words shared by every page (each Shop block has its own on its Labels tab). */
+const shopTab: Tab = {
+  label: "Shop",
+  name: "shop",
+  description:
+    "The banner, cart count, sort menu, prices, cart messages and error page, shared by every page. Each Shop block has its own words; products, collections and prices come from Shopify.",
+  admin: onlyWith("shop"),
+  fields: [
+    wordingGroup("banner", "Demo banner", SHOP.BANNER),
+    wordingGroup("header", "Header", SHOP.HEADER),
+    wordingGroup("sort", "Sort menu", SHOP.SORT),
+    wordingGroup("price", "Prices", SHOP.PRICE),
+    wordingGroup("cartMessages", "After adding to or changing the cart", SHOP.CART_MESSAGES),
+    wordingGroup("errorPage", "When a page can't load", SHOP.ERROR_PAGE),
+  ],
+};
+
 const previewTab: Tab = {
   label: "Preview",
   name: "preview",
@@ -367,7 +388,16 @@ export const Sites: CollectionConfig = {
   fields: [
     {
       type: "tabs",
-      tabs: [generalTab, headerTab, footerTab, interfaceTab, directoryTab, previewTab, notFoundTab],
+      tabs: [
+        generalTab,
+        headerTab,
+        footerTab,
+        interfaceTab,
+        directoryTab,
+        shopTab,
+        previewTab,
+        notFoundTab,
+      ],
     },
   ],
 };

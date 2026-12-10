@@ -33,7 +33,7 @@ export type SeedProject = {
   title: string;
   description: string;
   tags: string[];
-  address: "USER_DIRECTORY_URL" | "API_URL" | "STORYBOOK_URL" | "CMS_PUBLIC_URL";
+  address: "USER_DIRECTORY_URL" | "API_URL" | "STORYBOOK_URL" | "CMS_PUBLIC_URL" | "SHOP_URL";
   fallbackUrl: string;
   cta?: string;
   source: string;

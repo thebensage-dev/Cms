@@ -9,8 +9,8 @@ type Directory = NonNullable<SiteRecord["directory"]>;
 
 /**
  * A site's settings: its site record (name, header, footer, the words every page shares), with
- * the optional fields Portfolio's and the User Directory's front ends rely on typed as present
- * (their records fill them in).
+ * the optional fields Portfolio's, the User Directory's and the Shop's front ends rely on typed
+ * as present (their records fill them in).
  */
 export type SettingsFor<S extends Site> = S extends "portfolio"
   ? Filled<SiteRecord, "role" | "email" | "headline" | "githubUrl"> & { slug: "portfolio" }
@@ -19,7 +19,9 @@ export type SettingsFor<S extends Site> = S extends "portfolio"
         slug: "user-directory";
         directory: Filled<Directory, "contactEmail">;
       }
-    : SiteRecord;
+    : S extends "shop"
+      ? SiteRecord & { slug: "shop"; shop: NonNullable<SiteRecord["shop"]> }
+      : SiteRecord;
 
 /** One block of a page's layout. */
 export type LayoutBlock = NonNullable<Page["layout"]>[number];

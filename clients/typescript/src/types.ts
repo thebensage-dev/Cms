@@ -144,7 +144,7 @@ export interface Site {
   /**
    * The general blocks are always there. Add a set only if the site's front end draws it.
    */
-  blockSets?: "user-directory"[] | null;
+  blockSets?: ("user-directory" | "shop")[] | null;
   /**
    * Its front end reads the site's pages with this id. Set once.
    */
@@ -590,6 +590,54 @@ export interface Site {
       retry: string;
     };
   };
+  shop?: {
+    banner: {
+      text: string;
+    };
+    header: {
+      /**
+       * {count} is the number of items.
+       */
+      cartCount: string;
+    };
+    sort: {
+      label: string;
+      /**
+       * The menu's name for screen readers.
+       */
+      menu: string;
+      featured: string;
+      newest: string;
+      priceAsc: string;
+      priceDesc: string;
+      title: string;
+    };
+    price: {
+      /**
+       * Before the lowest price when variants differ.
+       */
+      from: string;
+      /**
+       * Read out before a sale's old price.
+       */
+      was: string;
+      /**
+       * The tag on a sold-out product's card.
+       */
+      soldOut: string;
+    };
+    cartMessages: {
+      added: string;
+      pickOption: string;
+      failed: string;
+    };
+    errorPage: {
+      eyebrow: string;
+      title: string;
+      body: string;
+      retry: string;
+    };
+  };
   preview: {
     label: string;
     exit: string;
@@ -649,6 +697,13 @@ export interface Page {
         | DirectoryHeroBlock
         | UserDirectoryBlock
         | UserProfileBlock
+        | ShopHeroBlock
+        | ShopProductsBlock
+        | ShopCollectionsBlock
+        | ShopCollectionBlock
+        | ShopProductBlock
+        | ShopSearchBlock
+        | ShopCartBlock
       )[]
     | null;
   /**
@@ -885,7 +940,7 @@ export interface Project {
   /**
    * Each environment sets its own address, so it isn't typed here.
    */
-  address: "USER_DIRECTORY_URL" | "API_URL" | "STORYBOOK_URL" | "CMS_PUBLIC_URL";
+  address: "USER_DIRECTORY_URL" | "API_URL" | "STORYBOOK_URL" | "CMS_PUBLIC_URL" | "SHOP_URL";
   /**
    * Used when the variable isn't set, e.g. npm run dev.
    */
@@ -1955,7 +2010,16 @@ export interface PlatformMapBlock {
     name: string;
     detail: string;
     address?:
-      ("none" | "SITE_URL" | "USER_DIRECTORY_URL" | "API_URL" | "STORYBOOK_URL" | "page") | null;
+      | (
+          | "none"
+          | "SITE_URL"
+          | "USER_DIRECTORY_URL"
+          | "API_URL"
+          | "STORYBOOK_URL"
+          | "SHOP_URL"
+          | "page"
+        )
+      | null;
     page?: (number | null) | Page;
     id?: string | null;
   }[];
@@ -2965,6 +3029,286 @@ export interface UserProfileBlock {
   blockType: "userProfile";
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopHeroBlock".
+ */
+export interface ShopHeroBlock {
+  eyebrow?: string | null;
+  headline: string;
+  /**
+   * The headline's end, drawn in the brand gradient.
+   */
+  highlight?: string | null;
+  /**
+   * Shown when the Shopify store has no description of its own. {name} is the site's name.
+   */
+  intro: string;
+  actions?:
+    | {
+        label: string;
+        style?: ("primary" | "secondary" | "accent" | "ghost") | null;
+        size?: ("default" | "sm" | "lg") | null;
+        icon?:
+          | (
+              | "Activity"
+              | "ArrowDown"
+              | "ArrowRight"
+              | "ArrowUpRight"
+              | "BellRing"
+              | "Blocks"
+              | "BookOpen"
+              | "Braces"
+              | "Code"
+              | "Compass"
+              | "Container"
+              | "Database"
+              | "Download"
+              | "Eye"
+              | "FileBraces"
+              | "FileCode"
+              | "Filter"
+              | "FingerprintPattern"
+              | "FlaskConical"
+              | "FolderGit2"
+              | "FolderKanban"
+              | "Forward"
+              | "Gauge"
+              | "GitBranch"
+              | "GitPullRequest"
+              | "Globe"
+              | "Inbox"
+              | "KeyRound"
+              | "Laptop"
+              | "Link2"
+              | "ListChecks"
+              | "LockKeyhole"
+              | "LogIn"
+              | "LogOut"
+              | "Mail"
+              | "MailCheck"
+              | "MessagesSquare"
+              | "MoonStar"
+              | "Palette"
+              | "PenTool"
+              | "Repeat"
+              | "Rocket"
+              | "ScrollText"
+              | "Search"
+              | "Send"
+              | "Server"
+              | "ShieldCheck"
+              | "Split"
+              | "Ticket"
+              | "UserCheck"
+              | "UserPlus"
+              | "UserRoundCheck"
+              | "Users"
+              | "Workflow"
+              | "Wrench"
+              | "Zap"
+            )
+          | null;
+        iconPosition?: ("start" | "end") | null;
+        link: {
+          type:
+            | "page"
+            | "url"
+            | "email"
+            | "project"
+            | "requestAccess"
+            | "apiSpec"
+            | "status"
+            | "mainSite";
+          newTab?: boolean | null;
+          page?: (number | null) | Page;
+          url?: string | null;
+          project?: (number | null) | Project;
+          projectTarget?: ("default" | "app" | "docs" | "source") | null;
+          /**
+           * The app ticked on the Request access page. Empty: this site.
+           */
+          requestApp?: ("portfolio" | "user-directory" | "api" | "cms") | null;
+          /**
+           * An id on that page, such as flow-title, added after #.
+           */
+          anchor?: string | null;
+          /**
+           * A file name: the browser downloads the file instead of opening it.
+           */
+          download?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "shopHero";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopProductsBlock".
+ */
+export interface ShopProductsBlock {
+  eyebrow?: string | null;
+  /**
+   * Leave empty when a page header comes first.
+   */
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Leave empty for every product.
+   */
+  limit?: number | null;
+  sortMenu?: boolean | null;
+  labels: {
+    noProducts: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "shopProducts";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopCollectionsBlock".
+ */
+export interface ShopCollectionsBlock {
+  eyebrow?: string | null;
+  /**
+   * Leave empty when a page header comes first.
+   */
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Leave empty for every collection.
+   */
+  limit?: number | null;
+  labels: {
+    /**
+     * The link on each card. {title} is the collection's name, in lower case.
+     */
+    shopCollection: string;
+    /**
+     * Shown when the block shows only some.
+     */
+    allCollections: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "shopCollections";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopCollectionBlock".
+ */
+export interface ShopCollectionBlock {
+  labels: {
+    /**
+     * Above the collection's name.
+     */
+    eyebrow: string;
+    empty: string;
+    /**
+     * The breadcrumb trail's name for screen readers.
+     */
+    breadcrumb: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "shopCollection";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopProductBlock".
+ */
+export interface ShopProductBlock {
+  labels: {
+    quantity: string;
+    addToCart: string;
+    adding: string;
+    soldOut: string;
+    unavailable: string;
+    noCombination: string;
+    /**
+     * After “Added to your cart.”
+     */
+    viewCart: string;
+    /**
+     * The gallery's thumbnails, read out.
+     */
+    showPhoto: string;
+    relatedEyebrow: string;
+    relatedTitle: string;
+    /**
+     * The breadcrumb trail's name for screen readers.
+     */
+    breadcrumb: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "shopProduct";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopSearchBlock".
+ */
+export interface ShopSearchBlock {
+  labels: {
+    /**
+     * The search box's name for screen readers.
+     */
+    label: string;
+    placeholder: string;
+    button: string;
+    resultsOne: string;
+    resultsMany: string;
+    noMatchesTitle: string;
+    noMatchesBody: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "shopSearch";
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopCartBlock".
+ */
+export interface ShopCartBlock {
+  eyebrow?: string | null;
+  title: string;
+  /**
+   * Under the title when the cart has items. {items} is the count.
+   */
+  intro: string;
+  labels: {
+    itemOne: string;
+    itemMany: string;
+    emptyTitle: string;
+    emptyBody: string;
+    startShopping: string;
+    each: string;
+    /**
+     * Read out beside each line's count.
+     */
+    quantity: string;
+    oneFewer: string;
+    oneMore: string;
+    remove: string;
+    summary: string;
+    items: string;
+    subtotal: string;
+    shippingNote: string;
+    checkout: string;
+    testCard: string;
+    /**
+     * The breadcrumb trail's name for screen readers.
+     */
+    breadcrumb: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: "shopCart";
+}
+/**
  * Created on first sign-in through authentik. Manage access with the cms-editors and cms-viewers groups.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3300,6 +3644,53 @@ export interface SitesSelect<T extends boolean = true> {
               retry?: T;
             };
       };
+  shop?:
+    | T
+    | {
+        banner?:
+          | T
+          | {
+              text?: T;
+            };
+        header?:
+          | T
+          | {
+              cartCount?: T;
+            };
+        sort?:
+          | T
+          | {
+              label?: T;
+              menu?: T;
+              featured?: T;
+              newest?: T;
+              priceAsc?: T;
+              priceDesc?: T;
+              title?: T;
+            };
+        price?:
+          | T
+          | {
+              from?: T;
+              was?: T;
+              soldOut?: T;
+            };
+        cartMessages?:
+          | T
+          | {
+              added?: T;
+              pickOption?: T;
+              failed?: T;
+            };
+        errorPage?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              body?: T;
+              retry?: T;
+            };
+      };
   preview?:
     | T
     | {
@@ -3355,6 +3746,13 @@ export interface PagesSelect<T extends boolean = true> {
         directoryHero?: T | DirectoryHeroBlockSelect<T>;
         userDirectory?: T | UserDirectoryBlockSelect<T>;
         userProfile?: T | UserProfileBlockSelect<T>;
+        shopHero?: T | ShopHeroBlockSelect<T>;
+        shopProducts?: T | ShopProductsBlockSelect<T>;
+        shopCollections?: T | ShopCollectionsBlockSelect<T>;
+        shopCollection?: T | ShopCollectionBlockSelect<T>;
+        shopProduct?: T | ShopProductBlockSelect<T>;
+        shopSearch?: T | ShopSearchBlockSelect<T>;
+        shopCart?: T | ShopCartBlockSelect<T>;
       };
   navLabel?: T;
   icon?: T;
@@ -4296,6 +4694,166 @@ export interface UserProfileBlockSelect<T extends boolean = true> {
         interests?: T;
         edit?: T;
         delete?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopHeroBlock_select".
+ */
+export interface ShopHeroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  headline?: T;
+  highlight?: T;
+  intro?: T;
+  actions?:
+    | T
+    | {
+        label?: T;
+        style?: T;
+        size?: T;
+        icon?: T;
+        iconPosition?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              page?: T;
+              url?: T;
+              project?: T;
+              projectTarget?: T;
+              requestApp?: T;
+              anchor?: T;
+              download?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopProductsBlock_select".
+ */
+export interface ShopProductsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  limit?: T;
+  sortMenu?: T;
+  labels?:
+    | T
+    | {
+        noProducts?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopCollectionsBlock_select".
+ */
+export interface ShopCollectionsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  limit?: T;
+  labels?:
+    | T
+    | {
+        shopCollection?: T;
+        allCollections?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopCollectionBlock_select".
+ */
+export interface ShopCollectionBlockSelect<T extends boolean = true> {
+  labels?:
+    | T
+    | {
+        eyebrow?: T;
+        empty?: T;
+        breadcrumb?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopProductBlock_select".
+ */
+export interface ShopProductBlockSelect<T extends boolean = true> {
+  labels?:
+    | T
+    | {
+        quantity?: T;
+        addToCart?: T;
+        adding?: T;
+        soldOut?: T;
+        unavailable?: T;
+        noCombination?: T;
+        viewCart?: T;
+        showPhoto?: T;
+        relatedEyebrow?: T;
+        relatedTitle?: T;
+        breadcrumb?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopSearchBlock_select".
+ */
+export interface ShopSearchBlockSelect<T extends boolean = true> {
+  labels?:
+    | T
+    | {
+        label?: T;
+        placeholder?: T;
+        button?: T;
+        resultsOne?: T;
+        resultsMany?: T;
+        noMatchesTitle?: T;
+        noMatchesBody?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ShopCartBlock_select".
+ */
+export interface ShopCartBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  labels?:
+    | T
+    | {
+        itemOne?: T;
+        itemMany?: T;
+        emptyTitle?: T;
+        emptyBody?: T;
+        startShopping?: T;
+        each?: T;
+        quantity?: T;
+        oneFewer?: T;
+        oneMore?: T;
+        remove?: T;
+        summary?: T;
+        items?: T;
+        subtotal?: T;
+        shippingNote?: T;
+        checkout?: T;
+        testCard?: T;
+        breadcrumb?: T;
       };
   id?: T;
   blockName?: T;

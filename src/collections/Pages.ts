@@ -2,7 +2,7 @@ import type { CollectionConfig, PayloadRequest } from "payload";
 import { editor, publishedOrSignedIn } from "@/access";
 import { previewSecret } from "@/auth/preview";
 import { previewQuery } from "../../clients/typescript/src/preview";
-import { sharedBlocks, userDirectoryBlocks } from "@/blocks";
+import { sharedBlocks, shopBlocks, userDirectoryBlocks } from "@/blocks";
 import { iconField } from "@/fields/icon";
 import { createBreadcrumbsField } from "@payloadcms/plugin-nested-docs";
 import { siteAddress, type BlockSet } from "@/collections/Sites";
@@ -27,6 +27,7 @@ async function siteOf(req: PayloadRequest, site: unknown): Promise<PageSite | un
 
 const SET_BLOCKS: Record<BlockSet, string[]> = {
   "user-directory": userDirectoryBlocks.map((block) => block.slug),
+  shop: shopBlocks.map((block) => block.slug),
 };
 
 /** The blocks a site offers: the general ones, plus its block sets', so an editor can only add
@@ -104,7 +105,7 @@ export const Pages: CollectionConfig = {
               label: "Page content",
               labels: { singular: "Block", plural: "Blocks" },
               type: "blocks",
-              blocks: [...sharedBlocks, ...userDirectoryBlocks],
+              blocks: [...sharedBlocks, ...userDirectoryBlocks, ...shopBlocks],
               // Only the blocks the page's site renders (all of them until it has a site).
               filterOptions: async ({ data, req }) => {
                 const site = await siteOf(req, data?.site);

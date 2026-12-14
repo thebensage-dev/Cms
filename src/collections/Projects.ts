@@ -32,6 +32,7 @@ export const Projects: CollectionConfig = {
             { value: "STORYBOOK_URL", label: "Storybook (STORYBOOK_URL)" },
             { value: "CMS_PUBLIC_URL", label: "The CMS (CMS_PUBLIC_URL, else CMS_URL)" },
             { value: "SHOP_URL", label: "The Shop (SHOP_URL)" },
+            { value: "SALESFORCE_URL", label: "The Salesforce store (SALESFORCE_URL)" },
           ],
           admin: {
             width: "50%",

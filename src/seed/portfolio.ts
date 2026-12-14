@@ -61,6 +61,7 @@ export const portfolioSettings = {
           { label: "Shared UI", link: to.project("Shared UI") },
           { label: "CMS", link: to.project("CMS") },
           { label: "Shop", link: to.project("Shop") },
+          { label: "Salesforce Store", link: to.project("Salesforce Store") },
         ],
       },
       {
@@ -150,6 +151,17 @@ export const projects: SeedProject[] = [
     source: `${GITHUB_ORG}/Shop`,
     page: page("/shop"),
   },
+  {
+    title: "Salesforce Store",
+    description:
+      "A guest-only, headless Salesforce Commerce Cloud storefront: Salesforce's PWA Kit Retail React App, reworked in TypeScript through its overrides, restyled in my brand and self-hosted on Coolify with a custom Express runtime, reading the public demo instance.",
+    tags: ["PWA Kit", "React 18", "Commerce Cloud", "TypeScript"],
+    address: "SALESFORCE_URL",
+    fallbackUrl: "http://salesforce.localhost:8080",
+    cta: "Open the store",
+    source: `${GITHUB_ORG}/Salesforce`,
+    page: page("/salesforce"),
+  },
 ];
 
 const button = (
@@ -210,7 +222,7 @@ const tool = (name: string, url: string, logo?: string, icon?: string) => ({
 });
 
 // When each legal text last changed (shown at its top).
-const PRIVACY_UPDATED = "2026-12-10T12:00:00.000Z";
+const PRIVACY_UPDATED = "2026-12-11T12:00:00.000Z";
 const TERMS_UPDATED = "2026-11-25T12:00:00.000Z";
 
 /** The live projects and what's coming next (the homepage's "Selected work", and /projects). */
@@ -487,6 +499,12 @@ export const portfolioPages: SeedPage[] = [
             address: "STORYBOOK_URL",
           },
           { host: "shopify.", name: "Shop", detail: "Headless Shopify", address: "SHOP_URL" },
+          {
+            host: "salesforce.",
+            name: "Salesforce Store",
+            detail: "Headless Commerce Cloud",
+            address: "SALESFORCE_URL",
+          },
           { host: "id.", name: "authentik", detail: "Sign-in for every app", address: "none" },
           {
             host: "grafana.",
@@ -683,7 +701,7 @@ export const portfolioPages: SeedPage[] = [
     icon: "FolderKanban",
     summary: "Every live project, what each is built with, and its source code.",
     meta: {
-      description: `Live projects by ${NAME}: a user directory, the API behind it, a shared design system, a self-hosted CMS and a Shopify storefront, all open source.`,
+      description: `Live projects by ${NAME}: a user directory, the API behind it, a shared design system, a self-hosted CMS, and storefronts on Shopify and Salesforce Commerce Cloud, all open source.`,
     },
     intro: {
       eyebrow: "Projects",
@@ -927,6 +945,136 @@ export const portfolioPages: SeedPage[] = [
             ]),
           },
         ],
+      },
+    ],
+  },
+
+  // --- Salesforce store ----------------------------------------------------------------------
+  {
+    path: "/salesforce",
+    title: "A Salesforce storefront, self-hosted",
+    navLabel: "Salesforce Store",
+    icon: "Container",
+    summary:
+      "Salesforce's own React storefront, extended in TypeScript, restyled in my brand and run in my own Docker container, with Salesforce Commerce Cloud's demo instance behind it.",
+    meta: {
+      title: "Salesforce Store",
+      description:
+        "A headless Salesforce Commerce Cloud storefront: PWA Kit's Retail React App extended through overrides in TypeScript, restyled in my brand, and self-hosted on Coolify with a custom Express runtime.",
+    },
+    intro: {
+      eyebrow: "Headless Commerce Cloud",
+      text: "A second store on the platform, with Salesforce Commerce Cloud behind it. It starts from Salesforce's PWA Kit Retail React App, extended through its overrides and restyled in my brand, and runs in my own container instead of Salesforce's Managed Runtime. It reads Salesforce's public demo instance, so nothing is ever charged.",
+      actions: [
+        button("Open the store", to.project("Salesforce Store", "app"), { icon: "ArrowUpRight" }),
+        button("The store on GitHub", to.project("Salesforce Store", "source"), {
+          style: "secondary",
+          icon: "Code",
+          iconPosition: "start",
+        }),
+      ],
+    },
+    layout: [
+      {
+        blockType: "columns",
+        anchor: "split",
+        title: "Who does what",
+        columns: [
+          {
+            heading: "My storefront",
+            body: richText([
+              "Salesforce's Retail React App (React 18, Chakra UI, server-side rendering), changed only through PWA Kit's overrides, so upgrades stay possible. The overrides are TypeScript, with a smaller app shell and a header like the Shop's, and the theme uses the shared palette and fonts, light and dark.",
+            ]),
+          },
+          {
+            heading: "Salesforce's side",
+            body: richText([
+              "Products, prices, stock, search, baskets and checkout, all from Salesforce Commerce Cloud's public demo instance through the Shopper APIs. Shoppers are guests only, with no accounts. Nothing is charged: checkout takes the test card 4111 1111 1111 1111.",
+            ]),
+          },
+          {
+            heading: "Hosted like every site",
+            body: richText([
+              "A Docker container on Coolify instead of Salesforce's Managed Runtime, served by a custom Express runtime, checked in CI and deployed through the same pipeline as the other sites.",
+            ]),
+          },
+        ],
+      },
+      {
+        blockType: "flows",
+        anchor: "visit",
+        title: "A visit, from browsing to a test order",
+        rows: [
+          {
+            label: "In my container",
+            steps: [
+              { icon: "Server", title: "Render", detail: "Server-side, in my Express runtime" },
+              { icon: "Search", title: "Browse and search", detail: "Pages drawn from the APIs" },
+              { icon: "Inbox", title: "Checkout", detail: "My pages, test card 4111…" },
+            ],
+          },
+          {
+            label: "At Salesforce",
+            steps: [
+              { icon: "KeyRound", title: "Guest session", detail: "SLAS, kept in a cookie" },
+              { icon: "Database", title: "Catalogue and basket", detail: "The Shopper APIs" },
+              { icon: "ListChecks", title: "Test order", detail: "Placed in the demo instance" },
+            ],
+          },
+        ],
+      },
+      {
+        blockType: "cardGrid",
+        anchor: "engineering",
+        title: "What it took to self-host",
+        columns: "3",
+        items: [
+          {
+            icon: "KeyRound",
+            title: "Guest sessions on any domain",
+            description:
+              "Guest sessions still go through Salesforce's SLAS, whose public demo client only accepts a localhost callback, so the runtime rewrites that redirect to the real domain.",
+          },
+          {
+            icon: "FileCode",
+            title: "Its own app shell",
+            description:
+              "Salesforce's App component is replaced by a smaller TypeScript one with no login modal, store locator, Page Designer header, shopper agent or tracking hooks. Do Not Track is on by default.",
+          },
+          {
+            icon: "UserCheck",
+            title: "Guest-only by override",
+            description:
+              "Account, wishlist, login, registration, password reset, store locator and order lookup are dropped from the routes. Small wrappers strip the wishlist, and checkout and its confirmation are guest-only.",
+          },
+          {
+            icon: "ShieldCheck",
+            title: "Security headers",
+            description:
+              "A Content-Security-Policy built for each request, and HSTS, from the custom runtime rather than Managed Runtime's defaults. The service worker is gone too.",
+          },
+          {
+            icon: "Activity",
+            title: "Health checks",
+            description:
+              "`/health` asks the Commerce API too, so Grafana alerts when either side is down; `/health/live` tells the container it's running.",
+          },
+          {
+            icon: "Rocket",
+            title: "One pipeline",
+            description:
+              "CI builds and checks the image, then deploys it through the shared Infrastructure pipeline once I approve it, like every other site.",
+          },
+        ],
+      },
+      {
+        blockType: "content",
+        anchor: "two-stores",
+        eyebrow: "Two stores",
+        heading: "Two ways to go headless",
+        body: richText([
+          "The Shop is my own Next.js front end, with its pages in the CMS and Shopify behind it. This store goes the other way: it starts from Salesforce's own reference storefront and makes it mine through overrides, theming and hosting. Together they show building a storefront from scratch and taking over a vendor's.",
+        ]),
       },
     ],
   },
@@ -1576,7 +1724,7 @@ export const portfolioPages: SeedPage[] = [
     intro: {
       eyebrow: "Last updated",
       updated: PRIVACY_UPDATED,
-      text: `This notice applies to all sites operated by ${NAME}: this site, the User Directory, TheBensage API, the component library (Storybook), the shop (shopify.thebensage.com), the sign-in service and the monitoring dashboards. They are a personal portfolio operated by an individual in the UK, who is the controller of the personal data described below. Contact: ${EMAIL}.`,
+      text: `This notice applies to all sites operated by ${NAME}: this site, the User Directory, TheBensage API, the component library (Storybook), the shop (shopify.thebensage.com), the Salesforce store (salesforce.thebensage.com), the sign-in service and the monitoring dashboards. They are a personal portfolio operated by an individual in the UK, who is the controller of the personal data described below. Contact: ${EMAIL}.`,
     },
     layout: [
       {
@@ -1590,6 +1738,7 @@ export const portfolioPages: SeedPage[] = [
             "**CMS:** for the people who edit these sites, their name, email address and role, copied from the sign-in service when they sign in, and which changes they made. Removed with their account.",
             "**User Directory and TheBensage API:** anything you enter. It is a demo: enter fictitious details only. Entries may be edited, removed or reset at any time. Each change is recorded with its time and the name of the signed-in account that made it.",
             "**Shop:** carts, and anything entered at checkout (name, email, delivery address, payment details), are handled by Shopify, which runs the checkout at checkout.thebensage.com. The shop is a demo in test mode: use fictitious details and test card 1. No payment is taken. Test orders are kept in Shopify until deleted.",
+            "**Salesforce store:** your basket, and what you enter at checkout (email, shipping address and payment details), go to Salesforce Commerce Cloud's public demo instance, which Salesforce runs as a shared demo. The store has no accounts. It is a demo: use fictitious details and the test card. No payment is taken. Whatever is entered stays in that demo instance under Salesforce's control.",
             "**Email:** your address and message, kept only as long as needed to respond.",
           ],
           "Personal data is not sold, used for marketing or used for automated decision-making.",
@@ -1603,9 +1752,10 @@ export const portfolioPages: SeedPage[] = [
           "The sites themselves use only strictly necessary or preference cookies, so they ask for no consent. The shop's checkout is run by Shopify, which sets its own cookies: essential ones for the cart, the checkout and the demo store's password, and analytics cookies only if you accept them in Shopify's cookie banner.",
           [
             "**Sign-in:** session cookies set by the User Directory (`ud_session`, `ud_login`, and `ud_sso_checked`, which remembers for a few minutes that you aren't signed in), this site (`pf_session`, `pf_login` and `pf_sso_checked`, the same jobs for the main site's sign-in, plus `pf_returning`, kept for one year after you sign in so the site only checks for an existing sign-in in browsers that have used it), the CMS (`cms_session` and `cms_login`, for its editors), the sign-in service and the monitoring dashboards while you are signed in. Editors previewing unpublished changes also get `__prerender_bypass` on the sites until they leave the preview.",
-            "**Preferences:** your light or dark theme (`theme`), the three brand colours you picked on the main site (`colours`, one value such as `teal.sky.mint`) and the User Directory's card or table view (`view`), kept for one year. The theme and colours are shared between the main site and its subdomains (the User Directory, the component library and the shop), so your choice applies on each site.",
+            "**Preferences:** your light or dark theme (`theme`), the three brand colours you picked on the main site (`colours`, one value such as `teal.sky.mint`) and the User Directory's card or table view (`view`), kept for one year. The theme and colours are shared between the main site and its subdomains (the User Directory, the component library and the shop), so your choice applies on each site. The Salesforce store shares the theme too, and sets it only once you pick one there.",
             "**Cookie notice:** records that you dismissed the cookie notice (`cookie-notice`), kept for one year.",
             "**Shop:** `shop_cart` keeps your cart's id, kept for 14 days.",
+            "**Salesforce store:** `usid`, `cc-nx-g` and `cc-at` (with their `-expires` companions) keep your guest session with Salesforce Commerce Cloud, which holds your basket. They last as long as Salesforce's session does. The store also keeps the session's details in your browser's local storage.",
           ],
           "You can delete or block cookies in your browser settings. Blocking sign-in cookies prevents signing in.",
         ]),
@@ -1620,6 +1770,7 @@ export const portfolioPages: SeedPage[] = [
             "**SMTP2GO:** sends the sites' emails, such as sign-in access requests and approvals.",
             "**Google (Gmail):** stores email correspondence.",
             "**Shopify:** runs the shop's catalogue, carts and checkout, and stores test orders ([Shopify's privacy policy](https://www.shopify.com/legal/privacy)).",
+            "**Salesforce:** runs the Commerce Cloud demo instance behind the Salesforce store: its catalogue, baskets and test orders ([Salesforce's privacy statement](https://www.salesforce.com/company/privacy/)).",
           ],
           "Where a provider processes data outside the UK, the transfer is protected by safeguards recognised under UK data protection law.",
         ]),

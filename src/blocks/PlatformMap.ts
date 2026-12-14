@@ -40,6 +40,7 @@ export const PlatformMap: Block = {
                 { value: "API_URL", label: "The API" },
                 { value: "STORYBOOK_URL", label: "Storybook" },
                 { value: "SHOP_URL", label: "The Shop" },
+                { value: "SALESFORCE_URL", label: "The Salesforce store" },
                 { value: "page", label: "A page on this site" },
               ],
               admin: { width: "50%" },

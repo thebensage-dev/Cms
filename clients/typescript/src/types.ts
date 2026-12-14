@@ -821,7 +821,13 @@ export interface Project {
   /**
    * Each environment sets its own address, so it isn't typed here.
    */
-  address: "USER_DIRECTORY_URL" | "API_URL" | "STORYBOOK_URL" | "CMS_PUBLIC_URL" | "SHOP_URL";
+  address:
+    | "USER_DIRECTORY_URL"
+    | "API_URL"
+    | "STORYBOOK_URL"
+    | "CMS_PUBLIC_URL"
+    | "SHOP_URL"
+    | "SALESFORCE_URL";
   /**
    * Used when the variable isn't set, e.g. npm run dev.
    */
@@ -1845,6 +1851,7 @@ export interface PlatformMapBlock {
           | "API_URL"
           | "STORYBOOK_URL"
           | "SHOP_URL"
+          | "SALESFORCE_URL"
           | "page"
         )
       | null;
